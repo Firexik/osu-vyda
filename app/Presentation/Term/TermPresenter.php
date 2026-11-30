@@ -112,7 +112,6 @@ final class TermPresenter extends BasePresenter
 
     private function termFormSucceeded(Form $form, \stdClass $data): void
     {
-        // PHP může například neexistující čas při změně času posunout o hodinu.
         $entered = $form->getHttpData(Form::DataLine, 'datum_cas');
         $start = $data->datum_cas->format('Y-m-d\TH:i');
         if ($entered !== $start && $entered !== $start . ':00') {
@@ -165,7 +164,6 @@ final class TermPresenter extends BasePresenter
             $this->flashMessage($data->operation === 'cancel' ? 'Z termínu jste odhlášeni.' : 'Na termín jste přihlášeni.', 'success');
             $this->redirect('default');
         };
-        // Po odmítnutí znovu načteme stav a zobrazíme správné tlačítko.
         $form->onError[] = function (Form $form): void {
             $this->flashMessage($form->getErrors()[0], 'error');
             $this->redirect('this');

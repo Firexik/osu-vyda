@@ -65,7 +65,6 @@ final class TermFacade
             $student, $term->zkratka_predmetu, $term->id_terminu, new \DateTimeImmutable);
     }
 
-    // Otisk uložených údajů pozná, že byl termín v jiné kartě mezitím upraven.
     public function version(Row $term): string
     {
         return hash('sha256', serialize([
@@ -77,7 +76,6 @@ final class TermFacade
     public function enroll(int $id, string $student, ?string $version = null): void
     {
         $this->change(function () use ($id, $student, $version): void {
-            // Zámek studenta brání souběžnému zápisu dvou termínů stejného předmětu.
             $this->database->fetch('SELECT kod_studenta FROM studenti WHERE kod_studenta = ? FOR UPDATE', $student);
             $term = $this->lockTerm($id);
             $this->checkSubject('student', $student, $term->zkratka_predmetu);
@@ -114,7 +112,6 @@ final class TermFacade
     public function save(?int $id, string $teacher, array $data, ?string $version = null): int
     {
         return $this->change(function () use ($id, $teacher, $data, $version): int {
-            // Zápisy jednoho pedagoga čekají na dokončení předchozího uložení.
             $this->database->fetch('SELECT kod_pedagoga FROM pedagogove WHERE kod_pedagoga = ? FOR UPDATE', $teacher);
             $old = $id !== null ? $this->lockTerm($id) : null;
             if ($old) {
@@ -188,7 +185,6 @@ final class TermFacade
 
     private function lockTerm(int $id): Row
     {
-        // Zámek termínu zajistí, že poslední volné místo získá jen jeden student.
         $term = $this->database->fetch('SELECT * FROM vypsane_terminy WHERE id_terminu = ? FOR UPDATE', $id);
         if (!$term) {
             throw new \DomainException('Termín už neexistuje.');

@@ -18,7 +18,6 @@ final class Bootstrap
         }
 
         $configurator = new Configurator;
-        // Explicitly opt in on the local machine; errors never expose credentials by default.
         $configurator->setDebugMode(getenv('APP_DEBUG') === '1');
         $configurator->enableTracy($root . '/log');
         $configurator->setTempDirectory($root . '/temp');

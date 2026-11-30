@@ -1,8 +1,3 @@
--- Referenční schéma VYDA; všechny tabulky používají transakční InnoDB.
--- Jednotná délka kódů předmětů udržuje cizí klíče konzistentní.
--- utf8mb4 podporuje diakritiku. Delší pole slouží pro hash hesla a poznámku.
--- Kladná kapacita je podmínkou databáze. Index urychluje hledání termínů.
--- Výsledek může být nevyplněný. Smazání termínu odstraní jeho zápisy.
 CREATE TABLE mistnosti (
     zkratka_mistnosti VARCHAR(5) NOT NULL PRIMARY KEY,
     popis VARCHAR(30) NOT NULL,

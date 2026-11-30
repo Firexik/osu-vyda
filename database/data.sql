@@ -1,5 +1,3 @@
--- Ukázkové účty: studenti st001–st005 a pedagogové p001–p005.
--- Všechny mají heslo Vyda2026! uložené jako hash password_hash().
 SET NAMES utf8mb4;
 SET @heslo = '$2y$10$yXGUs9RhGuELxnAZYPzsoePqNALE1KaYxARPYldVL/9vjHUADo8py';
 START TRANSACTION;
