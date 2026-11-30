@@ -4,17 +4,17 @@ START TRANSACTION;
 
 INSERT INTO pedagogove (kod_pedagoga, jmeno, prijmeni, tituly_pred_jmenem, tituly_za_jmenem, heslo) VALUES
 ('p001', 'Matěj', 'Vrbenský', 'Ing.', '', @heslo),
-('p002', 'Robin', 'Javorenský', 'Mgr.', '', @heslo),
+('p002', 'Lukáš', 'Mareš', 'Mgr.', '', @heslo),
 ('p003', 'Elena', 'Březinová', 'Ing.', '', @heslo),
 ('p004', 'Viktor', 'Pavlišta', 'Mgr.', '', @heslo),
 ('p005', 'Nela', 'Kamenická', 'Ing.', '', @heslo);
 
 INSERT INTO studenti (kod_studenta, jmeno, prijmeni, heslo) VALUES
-('st001', 'Alex', 'Datový', @heslo),
-('st002', 'Ema', 'Kódová', @heslo),
-('st003', 'Filip', 'Tabulkový', @heslo),
-('st004', 'Lara', 'Dotazová', @heslo),
-('st005', 'Oskar', 'Webový', @heslo);
+('st001', 'Daniel', 'Štěpánek', @heslo),
+('st002', 'Tereza', 'Jelínková', @heslo),
+('st003', 'Filip', 'Prokeš', @heslo),
+('st004', 'Klára', 'Doležalová', @heslo),
+('st005', 'Ondřej', 'Kříž', @heslo);
 
 INSERT INTO predmety (zkratka_predmetu, nazev, pocet_kreditu, pocet_hodin_prednasek, pocet_hodin_cviceni, ukonceni, anotace) VALUES
 ('KIP/7VYDA', 'Webové a databázové aplikace', 4, 1, 2, 'Zp', 'Vývoj webových aplikací v PHP s využitím Nette a databáze.'),
