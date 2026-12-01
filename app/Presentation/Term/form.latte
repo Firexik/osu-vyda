@@ -3,6 +3,6 @@
 <h2>{$editing ? 'Upravit termín' : 'Nový termín'}</h2>
 <p n:if="$editing && $control['termForm']->hasErrors()"><a n:href="this">Načíst uložené údaje</a></p>
 {control termForm}
-<p class="note">Časy jsou v pásmu Europe/Prague. Termín musí být v budoucnosti.</p>
+<script src="{$basePath}/assets/term-form.js" defer></script>
 <p><a n:href="default">Zpět na termíny</a></p>
 {/block}

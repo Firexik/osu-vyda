@@ -54,8 +54,7 @@ final class TermFacade
 
     public function getRooms(): array
     {
-        return $this->database->fetchPairs('SELECT zkratka_mistnosti,
-            CONCAT(zkratka_mistnosti, " (", kapacita, " míst)") FROM mistnosti ORDER BY zkratka_mistnosti');
+        return $this->database->fetchPairs('SELECT zkratka_mistnosti, kapacita FROM mistnosti ORDER BY zkratka_mistnosti');
     }
 
     public function hasOtherEnrollment(Row $term, string $student): bool
@@ -122,7 +121,7 @@ final class TermFacade
             $this->checkSubject('pedagog', $teacher, $data['zkratka_predmetu']);
             $this->checkFuture($data['datum_cas']);
             if ((int) $data['datum_cas']->format('Y') > 9999) {
-                throw new \DomainException('Zadejte rok nejvýše 9999.');
+                throw new \DomainException('Zadejte platné datum termínu.');
             }
             if (mb_strlen($data['poznamka'], 'UTF-8') > 255) {
                 throw new \DomainException('Poznámka může mít nejvýše 255 znaků.');

@@ -11,12 +11,12 @@ final class ErrorPresenter extends BasePresenter
 {
     public function renderDefault(\Throwable $exception): void
     {
-        $this->template->status = $exception instanceof BadRequestException ? $exception->getCode() : 500;
-        $this->template->message = match ($this->template->status) {
-            400 => 'Požadavek není platný. Vraťte se na přehled a akci zkuste znovu.',
+        $status = $exception instanceof BadRequestException ? $exception->getHttpCode() : 500;
+        $this->template->heading = match ($status) {
+            400 => 'Akci se nepodařilo dokončit.',
             403 => 'K této stránce nemáte přístup.',
-            404 => 'Tato stránka nebo termín už nejsou dostupné.',
-            default => 'Stránku se nepodařilo načíst. Zkuste to prosím později.',
+            404 => 'Stránku nebo termín jsme nenašli.',
+            default => 'Stránku se nepodařilo načíst.',
         };
     }
 }

@@ -6,6 +6,7 @@ use App\Model\TermFacade;
 use App\Presentation\BasePresenter;
 use Nette\Application\UI\Form;
 use Nette\Database\Row;
+use Nette\Utils\Html;
 
 final class TermPresenter extends BasePresenter
 {
@@ -89,21 +90,36 @@ final class TermPresenter extends BasePresenter
             $subjects[$course->zkratka_predmetu] = $course->zkratka_predmetu . ' – ' . $course->nazev;
         }
         $form = $this->protectedForm();
-        $form->addSelect('zkratka_predmetu', 'Předmět:', $subjects)->setPrompt('Vyberte předmět')->setRequired('Vyberte předmět.');
-        $form->addDateTime('datum_cas', 'Datum a čas:')->setRequired('Zadejte platné datum a čas.')
-            ->addRule(Form::Range, 'Termín musí být v budoucnosti a rok smí být nejvýše 9999.', [
+        $form->addSelect('subjectCode', 'Předmět:', $subjects)->setPrompt('Vyberte předmět')->setRequired('Vyberte předmět.');
+        $form->addDateTime('startsAt', 'Datum a čas:')->setRequired('Zadejte platné datum a čas.')
+            ->addRule(Form::Range, 'Zadejte platné datum a čas v budoucnosti.', [
                 new \DateTimeImmutable('+1 minute'), new \DateTimeImmutable('9999-12-31 23:59'),
             ]);
-        $form->addSelect('zkratka_mistnosti', 'Místnost:', $this->terms->getRooms())->setPrompt('Vyberte místnost')->setRequired('Vyberte místnost.');
-        $form->addText('max_pocet_prihlasenych', 'Max. počet studentů:')->setHtmlType('number')
+        $roomCapacities = $this->terms->getRooms();
+        $rooms = [];
+        foreach ($roomCapacities as $roomCode => $capacity) {
+            $rooms[$roomCode] = "$roomCode ($capacity míst)";
+        }
+        $form->addSelect('roomCode', 'Místnost:', $rooms)
+            ->setPrompt('Vyberte místnost')->setRequired('Vyberte místnost.')
+            ->setOptionAttribute('data-capacity:', $roomCapacities);
+        $form->addText('capacity', 'Max. počet studentů:')->setHtmlType('number')
+            ->setHtmlAttribute('aria-describedby', 'room-capacity')
+            ->setOption('description', Html::el('small', ['id' => 'room-capacity', 'aria-live' => 'polite']))
             ->setRequired('Vyplňte počet studentů.')
             ->addRule(Form::Integer, 'Počet studentů zadejte jako celé číslo.')
-            ->addRule(Form::Range, 'Počet musí být mezi 1 a 32767.', [1, 32767]);
-        $form->addTextArea('poznamka', 'Poznámka (nejvýše 255 znaků):')
+            ->addRule(Form::Range, 'Zadejte počet studentů od 1 do kapacity místnosti.', [1, 32767]);
+        $form->addTextArea('note', 'Poznámka (nejvýše 255 znaků):')
             ->addRule(Form::MaxLength, 'Poznámka může mít nejvýše %d znaků.', 255);
         $form->addSubmit('send', 'Uložit termín');
         if ($this->term) {
-            $form->setDefaults($this->term);
+            $form->setDefaults([
+                'subjectCode' => $this->term->zkratka_predmetu,
+                'startsAt' => $this->term->datum_cas,
+                'roomCode' => $this->term->zkratka_mistnosti,
+                'capacity' => $this->term->max_pocet_prihlasenych,
+                'note' => $this->term->poznamka,
+            ]);
             $this->addVersion($form);
         }
         $form->onSuccess[] = $this->termFormSucceeded(...);
@@ -112,19 +128,19 @@ final class TermPresenter extends BasePresenter
 
     private function termFormSucceeded(Form $form, \stdClass $data): void
     {
-        $entered = $form->getHttpData(Form::DataLine, 'datum_cas');
-        $start = $data->datum_cas->format('Y-m-d\TH:i');
-        if ($entered !== $start && $entered !== $start . ':00') {
-            $form['datum_cas']->setValue(null);
-            $form['datum_cas']->addError('Zadejte platné datum a čas.');
+        $submittedStart = $form->getHttpData(Form::DataLine, 'startsAt');
+        $formattedStart = $data->startsAt->format('Y-m-d\TH:i');
+        if ($submittedStart !== $formattedStart && $submittedStart !== $formattedStart . ':00') {
+            $form['startsAt']->setValue(null);
+            $form['startsAt']->addError('Zadejte platné datum a čas.');
             return;
         }
         $values = [
-            'zkratka_predmetu' => $data->zkratka_predmetu,
-            'datum_cas' => $data->datum_cas,
-            'zkratka_mistnosti' => $data->zkratka_mistnosti,
-            'max_pocet_prihlasenych' => $data->max_pocet_prihlasenych,
-            'poznamka' => $data->poznamka,
+            'zkratka_predmetu' => $data->subjectCode,
+            'datum_cas' => $data->startsAt,
+            'zkratka_mistnosti' => $data->roomCode,
+            'max_pocet_prihlasenych' => $data->capacity,
+            'poznamka' => $data->note,
         ];
         try {
             $this->terms->save($this->term?->id_terminu, $this->accountCode(), $values, $data->version ?? null);
