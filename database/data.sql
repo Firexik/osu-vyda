@@ -40,26 +40,26 @@ INSERT INTO studenti_predmety (kod_studenta, zkratka_predmetu) VALUES
 ('st005', 'KIP/7VYDA'), ('st005', 'KIP/7UVDT'), ('st005', 'KIP/7PRCC');
 
 INSERT INTO mistnosti (zkratka_mistnosti, popis, kapacita) VALUES
-('B-211', 'Učebna', 32), ('B-306', 'Učebna', 49), ('B-308', 'Učebna', 107),
-('C-103', 'Učebna', 66), ('C-105', 'Učebna', 20), ('C-106', 'Počítačová učebna', 20);
+('B211', 'Učebna', 32), ('B306', 'Učebna', 49), ('B308', 'Učebna', 107),
+('C103', 'Učebna', 66), ('C105', 'Učebna', 20), ('C106', 'Počítačová učebna', 20);
 
 INSERT INTO vysledky (id_vysledku, popis, typ) VALUES
 (1, 'Započteno', 'Zp'), (2, 'Nezapočteno', 'Zp'),
 (3, 'A', 'Zk'), (4, 'B', 'Zk'), (5, 'C', 'Zk'), (6, 'D', 'Zk'), (7, 'E', 'Zk'), (8, 'F', 'Zk');
 
 INSERT INTO vypsane_terminy (id_terminu, zkratka_predmetu, kod_pedagoga, zkratka_mistnosti, datum_cas, max_pocet_prihlasenych, poznamka) VALUES
-(1, 'KIP/7VYDA', 'p001', 'C-106', TIMESTAMP(CURDATE() + INTERVAL 2 DAY, '09:00:00'), 20, 'Prezentace semestrálního projektu.'),
-(2, 'KIP/7VYDA', 'p001', 'C-103', TIMESTAMP(CURDATE() + INTERVAL 5 DAY, '13:00:00'), 16, 'Druhý termín obhajob.'),
-(3, 'KIP/7ALG2', 'p002', 'B-306', TIMESTAMP(CURDATE() + INTERVAL 3 DAY, '10:00:00'), 2, 'Písemná část zkoušky.'),
-(4, 'KIP/7UVDT', 'p003', 'B-211', TIMESTAMP(CURDATE() + INTERVAL 7 DAY, '08:30:00'), 20, 'Praktický test z SQL.'),
-(5, 'KIP/7PRCS', 'p004', 'C-105', TIMESTAMP(CURDATE() + INTERVAL 9 DAY, '11:00:00'), 12, 'Ukázka řešení projektu.'),
-(6, 'KIP/7REWB', 'p001', 'C-106', TIMESTAMP(CURDATE() + INTERVAL 11 DAY, '09:30:00'), 16, 'Prezentace webu.'),
-(7, 'KIP/7PRCC', 'p005', 'B-306', TIMESTAMP(CURDATE() + INTERVAL 12 DAY, '12:00:00'), 24, 'Praktická část zápočtu.'),
-(8, 'KIP/7ALG2', 'p002', 'B-308', TIMESTAMP(CURDATE() + INTERVAL 14 DAY, '10:00:00'), 30, 'Náhradní termín.'),
-(9, 'KIP/7VYDA', 'p001', 'C-106', TIMESTAMP(CURDATE() - INTERVAL 5 DAY, '09:00:00'), 20, 'Proběhlý termín.'),
-(10, 'KIP/7UVDT', 'p003', 'B-211', TIMESTAMP(CURDATE() - INTERVAL 3 DAY, '10:00:00'), 16, 'Proběhlý zápočet.'),
-(11, 'KIP/7GALP', 'p002', 'B-211', TIMESTAMP(CURDATE() + INTERVAL 15 DAY, '10:50:00'), 24, 'Praktická část zkoušky z počítačové grafiky.'),
-(12, 'KIP/7TETL', 'p004', 'C-105', TIMESTAMP(CURDATE() + INTERVAL 16 DAY, '14:10:00'), 18, 'Ukázka testů a ladění aplikace.');
+(1, 'KIP/7VYDA', 'p001', 'C106', TIMESTAMP(CURDATE() + INTERVAL 2 DAY, '09:00:00'), 20, 'Prezentace semestrálního projektu.'),
+(2, 'KIP/7VYDA', 'p001', 'C103', TIMESTAMP(CURDATE() + INTERVAL 5 DAY, '13:00:00'), 16, 'Druhý termín obhajob.'),
+(3, 'KIP/7ALG2', 'p002', 'B306', TIMESTAMP(CURDATE() + INTERVAL 3 DAY, '10:00:00'), 2, 'Písemná část zkoušky.'),
+(4, 'KIP/7UVDT', 'p003', 'B211', TIMESTAMP(CURDATE() + INTERVAL 7 DAY, '08:30:00'), 20, 'Praktický test z SQL.'),
+(5, 'KIP/7PRCS', 'p004', 'C105', TIMESTAMP(CURDATE() + INTERVAL 9 DAY, '11:00:00'), 12, 'Ukázka řešení projektu.'),
+(6, 'KIP/7REWB', 'p001', 'C106', TIMESTAMP(CURDATE() + INTERVAL 11 DAY, '09:30:00'), 16, 'Prezentace webu.'),
+(7, 'KIP/7PRCC', 'p005', 'B306', TIMESTAMP(CURDATE() + INTERVAL 12 DAY, '12:00:00'), 24, 'Praktická část zápočtu.'),
+(8, 'KIP/7ALG2', 'p002', 'B308', TIMESTAMP(CURDATE() + INTERVAL 14 DAY, '10:00:00'), 30, 'Náhradní termín.'),
+(9, 'KIP/7VYDA', 'p001', 'C106', TIMESTAMP(CURDATE() - INTERVAL 5 DAY, '09:00:00'), 20, 'Proběhlý termín.'),
+(10, 'KIP/7UVDT', 'p003', 'B211', TIMESTAMP(CURDATE() - INTERVAL 3 DAY, '10:00:00'), 16, 'Proběhlý zápočet.'),
+(11, 'KIP/7GALP', 'p002', 'B211', TIMESTAMP(CURDATE() + INTERVAL 15 DAY, '10:50:00'), 24, 'Praktická část zkoušky z počítačové grafiky.'),
+(12, 'KIP/7TETL', 'p004', 'C105', TIMESTAMP(CURDATE() + INTERVAL 16 DAY, '14:10:00'), 18, 'Ukázka testů a ladění aplikace.');
 
 INSERT INTO zapsane_terminy (id_terminu, kod_studenta, id_vysledku) VALUES
 (1, 'st001', NULL), (1, 'st002', NULL), (1, 'st003', NULL),
